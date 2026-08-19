@@ -21,6 +21,8 @@ import java.util.List;
 @Slf4j
 public class DataBaseTool implements ITool {
 
+    public static final String TOOL_NAME = "数据库查询工具";
+
     private final JdbcTemplate jdbcTemplate;
 
     public DataBaseTool(JdbcTemplate jdbcTemplate) {
@@ -29,12 +31,12 @@ public class DataBaseTool implements ITool {
 
     @Override
     public String getName() {
-        return "dataBaseTool";
+        return TOOL_NAME;
     }
 
     @Override
     public String getDescription() {
-        return "Read-only SQL query tool for PostgreSQL";
+        return "PostgreSQL 只读 SQL 查询工具";
     }
 
     @Override
@@ -42,7 +44,7 @@ public class DataBaseTool implements ITool {
         return ToolType.OPTIONAL;
     }
 
-//    @Tool(name = "databaseQuery", value = "Execute a read-only SQL SELECT query against PostgreSQL and return formatted rows")
+//    @Tool(name = TOOL_NAME, value = "Execute a read-only SQL SELECT query against PostgreSQL and return formatted rows")
     public String query(
             @P(value = "Read-only SELECT SQL statement. Must start with SELECT; INSERT/UPDATE/DELETE/DDL are rejected.")
             String sql) {

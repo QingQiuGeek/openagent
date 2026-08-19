@@ -34,6 +34,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class QwenGenImageTool implements ITool {
 
+  public static final String TOOL_NAME = "通义千问图片生成工具";
+
   /** 默认尺寸：DashScope qwen 系列使用 W*H 表示（注意中间是星号，不是 x）。 */
   private static final String DEFAULT_SIZE = "1024*1024";
 
@@ -47,12 +49,12 @@ public class QwenGenImageTool implements ITool {
 
   @Override
   public String getDescription() {
-    return "调用阿里云通义千问生成高质量图片png，返回 markdown 图片语法。";
+    return "调用阿里云通义千问生成高质量图片，返回 Markdown 图片语法";
   }
 
   @Override
   public String getName() {
-    return "qwenGenImageTool";
+    return TOOL_NAME;
   }
 
   @Override
@@ -61,7 +63,7 @@ public class QwenGenImageTool implements ITool {
   }
 
   @Tool(
-      name = "qwenGenerateImage",
+      name = TOOL_NAME,
       value = "Generate a high-quality image with png. "
           + "Use this whenever the user asks to draw / paint / generate / produce an image, illustration, poster, "
           + "icon, avatar, or scene. Returns a Markdown image link `![alt](url)`. "

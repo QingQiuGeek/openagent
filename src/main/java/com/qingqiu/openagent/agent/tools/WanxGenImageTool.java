@@ -29,6 +29,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class WanxGenImageTool implements ITool {
 
+  public static final String TOOL_NAME = "通义万相图片生成工具";
+
   /** 默认尺寸：DashScope wanx 系列使用 W*H 表示（注意中间是星号，不是 x）。 */
   private static final String DEFAULT_SIZE = "1024*1024";
   private final ModelConverter modelConverter;
@@ -47,12 +49,12 @@ public class WanxGenImageTool implements ITool {
 
   @Override
   public String getDescription() {
-    return "调用阿里云通义万相生成高质量图片，返回 markdown 图片语法。";
+    return "调用阿里云通义万相生成高质量图片，返回 Markdown 图片语法";
   }
 
   @Override
   public String getName() {
-    return "wanxGenImageTool";
+    return TOOL_NAME;
   }
 
   @Override
@@ -61,7 +63,7 @@ public class WanxGenImageTool implements ITool {
   }
 
   @Tool(
-      name = "wanxGenerateImage",
+      name = TOOL_NAME,
       value = "Generate a high-quality image with png. "
           + "Use this whenever the user asks to draw / paint / generate / produce an image, illustration, poster, "
           + "icon, avatar, or scene. Returns a Markdown image link `![alt](url)`. "

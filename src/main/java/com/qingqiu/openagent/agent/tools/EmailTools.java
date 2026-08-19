@@ -15,6 +15,8 @@ import org.springframework.util.StringUtils;
 @Component
 public class EmailTools implements ITool {
 
+    public static final String TOOL_NAME = "发送邮件工具";
+
     private final EmailService emailService;
 
     public EmailTools(EmailService emailService) {
@@ -23,12 +25,12 @@ public class EmailTools implements ITool {
 
     @Override
     public String getName() {
-        return "emailTool";
+        return TOOL_NAME;
     }
 
     @Override
     public String getDescription() {
-        return "Send email asynchronously";
+        return "异步发送邮件";
     }
 
     @Override
@@ -36,7 +38,7 @@ public class EmailTools implements ITool {
         return ToolType.OPTIONAL;
     }
 
-    @Tool(name = "sendEmail", value = "Send an email asynchronously with the given recipient, subject and plain text content")
+    @Tool(name = TOOL_NAME, value = "Send an email asynchronously with the given recipient, subject and plain text content")
     public String sendEmail(
             @P(value = "Recipient email address, e.g. someone@example.com")
             String to,

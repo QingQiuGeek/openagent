@@ -13,14 +13,16 @@ import org.springframework.stereotype.Component;
 @Component
 public class DateTimeTool implements ITool {
 
+    public static final String TOOL_NAME = "获取当前时间工具";
+
     @Override
     public String getName() {
-        return "dateTimeTool";
+        return TOOL_NAME;
     }
 
     @Override
     public String getDescription() {
-        return "Get current dateTime";
+        return "获取当前日期时间";
     }
 
     @Override
@@ -28,7 +30,7 @@ public class DateTimeTool implements ITool {
         return ToolType.FIXED;
     }
 
-    // @Tool(name = "dateTimeTool", value = "Get current dateTime")
+    // @Tool(name = TOOL_NAME, value = "Get current dateTime")
     public String dateTimeTool() {
         return DateTime.now().toString();
     }

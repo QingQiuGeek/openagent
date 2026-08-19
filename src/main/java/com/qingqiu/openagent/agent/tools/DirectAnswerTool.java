@@ -13,14 +13,16 @@ import org.springframework.stereotype.Component;
 @Component
 public class DirectAnswerTool implements ITool {
 
+    public static final String TOOL_NAME = "直接回答工具";
+
     @Override
     public String getName() {
-        return "directAnswer";
+        return TOOL_NAME;
     }
 
     @Override
     public String getDescription() {
-        return "Directly answer user without further tools";
+        return "直接回答用户，无需调用其他工具";
     }
 
     @Override
@@ -29,7 +31,7 @@ public class DirectAnswerTool implements ITool {
     }
 
     @Tool(
-            name = "directAnswer",
+            name = TOOL_NAME,
             value = "Deliver the FINAL answer to the user and end the conversation turn. "
                     + "Put the COMPLETE final answer for the user into the `message` argument (Markdown supported). "
                     + "This is the ONLY way to finish a turn — always call this exactly once at the end of the turn, "

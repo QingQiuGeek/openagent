@@ -20,16 +20,17 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class FreeGenImageTool implements ITool {
 
+    public static final String TOOL_NAME = "免费图片生成工具";
     private static final String IMAGE_BASE_URL = "https://image.pollinations.ai/prompt/";
 
     @Override
     public String getName() {
-        return "freeGenImageTool";
+        return TOOL_NAME;
     }
 
     @Override
     public String getDescription() {
-        return "Generate an image from a text prompt and return its URL";
+        return "根据文本描述生成图片并返回链接";
     }
 
     @Override
@@ -38,7 +39,7 @@ public class FreeGenImageTool implements ITool {
     }
 
     @Tool(
-            name = "generateImage",
+            name = TOOL_NAME,
             value = "Generate an image based on a text description. Returns a Markdown image link `![alt](url)`. "
                     + "IMPORTANT: in your final reply to the user, you MUST include the returned `![alt](url)` "
                     + "markdown VERBATIM so the image is displayed; otherwise the user will only see text."

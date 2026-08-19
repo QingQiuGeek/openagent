@@ -21,6 +21,8 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class ScrapeWebPageTool implements ITool {
 
+    public static final String TOOL_NAME = "网页抓取工具";
+
     @Value("${tavily.extract-url}")
     private String extractUrl;
 
@@ -29,12 +31,12 @@ public class ScrapeWebPageTool implements ITool {
 
     @Override
     public String getName() {
-        return "scrapeWebPageTool";
+        return TOOL_NAME;
     }
 
     @Override
     public String getDescription() {
-        return "Scrape one or more web pages with Tavily Extract; returns clean markdown content per URL.";
+        return "使用 Tavily 抓取网页内容，返回 Markdown 格式";
     }
 
     @Override
@@ -43,7 +45,7 @@ public class ScrapeWebPageTool implements ITool {
     }
 
     @Tool(
-            name = "scrapeWebPage",
+            name = TOOL_NAME,
             value = "Extract the main readable content of a web page via Tavily. Pass a single full URL (with http/https). "
                     + "Returns a JSON string with a 'results' array (each item: url, raw_content) and 'failed_results'. "
                     + "Use 'advanced' depth only when the page is content-heavy (e.g. long articles, tables)."

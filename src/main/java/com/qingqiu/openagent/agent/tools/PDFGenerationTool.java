@@ -25,14 +25,16 @@ import org.springframework.stereotype.Component;
 @Component
 public class PDFGenerationTool implements ITool {
 
+    public static final String TOOL_NAME = "PDF生成工具";
+
     @Override
     public String getDescription() {
-        return "Generate a PDF file with given content";
+        return "根据内容生成 PDF 文件";
     }
 
     @Override
     public String getName() {
-        return "PDFGenerationTool";
+        return TOOL_NAME;
     }
 
     @Override
@@ -40,7 +42,7 @@ public class PDFGenerationTool implements ITool {
         return ToolType.OPTIONAL;
     }
 
-//    @Tool(name = "pdfGeneration", value = "Generate a PDF file with the given filename and text content, returns the saved file path")
+//    @Tool(name = TOOL_NAME, value = "Generate a PDF file with the given filename and text content, returns the saved file path")
     public String pdfGeneration(
         @P(value = "Filename of the PDF (with .pdf suffix), e.g. report.pdf")
         String fileName,

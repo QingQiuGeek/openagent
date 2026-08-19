@@ -17,14 +17,16 @@ import org.springframework.stereotype.Component;
 @Component
 public class ResourceDownloadTool implements ITool {
 
+    public static final String TOOL_NAME = "资源下载工具";
+
     @Override
     public String getDescription() {
-        return "Tool for downloading resources from the internet. Provide a URL and a file name to save the resource.";
+        return "从网络下载资源到本地";
     }
 
     @Override
     public String getName() {
-        return "ResourceDownloadTool";
+        return TOOL_NAME;
     }
 
     @Override
@@ -32,7 +34,7 @@ public class ResourceDownloadTool implements ITool {
         return ToolType.OPTIONAL;
     }
 
-//    @Tool(name = "resourceDownload", value = "Download a remote resource (image / pdf / file) by URL and save it locally, returns the saved file path")
+//    @Tool(name = TOOL_NAME, value = "Download a remote resource (image / pdf / file) by URL and save it locally, returns the saved file path")
     public String resourceDownloadTool(
             @P(value = "Full URL of the remote resource to download, including http/https scheme")
             String url,

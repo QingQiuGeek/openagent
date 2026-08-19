@@ -22,16 +22,17 @@ import java.util.stream.Stream;
 @Slf4j
 public class FileSystemTools implements ITool {
 
+    public static final String TOOL_NAME = "文件系统工具";
     private static final String BASE_DIRECTORY = System.getProperty("user.dir");
 
     @Override
     public String getName() {
-        return "fileSystemTool";
+        return TOOL_NAME;
     }
 
     @Override
     public String getDescription() {
-        return "File system operations";
+        return "文件系统操作";
     }
 
     @Override

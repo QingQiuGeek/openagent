@@ -21,6 +21,8 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class WebSearchTool implements ITool {
 
+    public static final String TOOL_NAME = "网络搜索工具";
+
     @Value("${tavily.url}")
     private String url;
 
@@ -29,12 +31,12 @@ public class WebSearchTool implements ITool {
 
     @Override
     public String getName() {
-        return "webSearchTool";
+        return TOOL_NAME;
     }
 
     @Override
     public String getDescription() {
-        return "Search the web with Tavily; results include title, url, content, score and images";
+        return "使用 Tavily 搜索网络，返回标题、链接、内容、评分和图片";
     }
 
     @Override
@@ -43,7 +45,7 @@ public class WebSearchTool implements ITool {
     }
 
     @Tool(
-            name = "webSearch",
+            name = TOOL_NAME,
             value = "Search the web in real-time when the user asks about news, recent events, or any topic that needs up-to-date information from the internet. Returns a JSON string with a 'results' array (each item: title, url, content, score) and an 'images' array."
     )
     public String webSearch(

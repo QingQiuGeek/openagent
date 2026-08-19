@@ -5,10 +5,10 @@ spring:
     name: openagent
   servlet:
     multipart:
-      # 单文件 5MB；前端会先拦截，这里是兜底
-      max-file-size: 5MB
-      # 单次请求 30MB（最多 5 个 5MB 附件 + 富表单冗余）
-      max-request-size: 30MB
+      # 单文件 3MB；前端会先拦截，这里是兜底
+      max-file-size: 3MB
+      # 单次请求 15MB（最多 5 个 3MB 附件 + 富表单冗余）
+      max-request-size: 15MB
   datasource:
     # 通过环境变量覆盖；本地不设环境变量则走默认值
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/openagent?stringtype=unspecified}

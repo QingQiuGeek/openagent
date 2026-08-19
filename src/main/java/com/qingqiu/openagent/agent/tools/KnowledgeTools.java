@@ -18,6 +18,8 @@ import java.util.List;
 @Component
 public class KnowledgeTools implements ITool {
 
+    public static final String TOOL_NAME = "知识库检索工具";
+
     private final RagService ragService;
 
     public KnowledgeTools(RagService ragService) {
@@ -26,12 +28,12 @@ public class KnowledgeTools implements ITool {
 
     @Override
     public String getName() {
-        return "KnowledgeTool";
+        return TOOL_NAME;
     }
 
     @Override
     public String getDescription() {
-        return "Semantic search over knowledge base";
+        return "语义搜索知识库";
     }
 
     @Override
@@ -39,7 +41,7 @@ public class KnowledgeTools implements ITool {
         return ToolType.FIXED;
     }
 
-    @Tool(name = "KnowledgeTool", value = "Semantic search a knowledge base by id, returns relevant text chunks as JSON. Use the 'content' field of each result when answering the user.")
+    @Tool(name = TOOL_NAME, value = "Semantic search a knowledge base by id, returns relevant text chunks as JSON. Use the 'content' field of each result when answering the user.")
     public String knowledgeQuery(
             @P(value = "Knowledge base id to search in. Pick from the list provided in the system prompt.")
             String kbsId,
